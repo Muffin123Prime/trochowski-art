@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Piotr Trochowski · Malerei</title>
+  <meta name="description" content="Malerei von Piotr Trochowski. Originale ansehen und direkt beim Künstler anfragen oder kaufen.">
+  <meta name="theme-color" content="#0f0e12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Piotr Trochowski · Malerei">
+  <meta property="og:description" content="Originale ansehen und direkt beim Künstler anfragen oder kaufen.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sofia-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Intro: Mittellinie und Anstoßkreis -->
+  <div class="loader" aria-hidden="true">
+    <svg class="loader-pitch" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet">
+      <line class="ld-line" x1="0" y1="200" x2="1000" y2="200" pathLength="1"/>
+      <circle class="ld-circle" cx="500" cy="200" r="92" pathLength="1"/>
+      <circle class="ld-dot" cx="500" cy="200" r="4"/>
+    </svg>
+    <p class="loader-name">Piotr Trochowski</p>
+  </div>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip" href="#werke">Zu den Werken springen</a>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="wordmark" href="#top">Piotr Trochowski</a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#ausstellung">Ausstellung</a>
+      <a href="#werke">Werke</a>
+      <a href="#ueber">Über</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menü">
+      <a href="#ausstellung"><small>01</small>Ausstellung</a>
+      <a href="#werke"><small>02</small>Werke</a>
+      <a href="#ueber"><small>03</small>Über</a>
+      <a href="#kaufen"><small>04</small>Kaufen</a>
+      <a href="#kontakt"><small>05</small>Kontakt</a>
+    </nav>
+  </div>
+
+  <main id="top">
+
+    <!-- 1 · Start (3D) -->
+    <section class="hero" data-bg="ink" aria-label="Start">
+      <h1 class="hero-name"><span>Piotr</span> <span>Trochowski</span></h1>
+      <div class="hero-fallback" aria-hidden="true"></div>
+      <span class="hover-tag" id="hoverTag" aria-hidden="true"></span>
+      <div class="hero-foot">
+        <p>Malerei<br>Acryl auf Leinwand</p>
+        <p class="hero-show">Zuletzt ausgestellt<br><a href="#ausstellung"><i>A New Playground</i>, MUMA Gallery Hamburg</a></p>
+        <p class="hero-scroll"><span>Scrollen</span><i></i></p>
+      </div>
+    </section>
+
+    <!-- 2 · Kurz gesagt -->
+    <section class="statement" data-bg="ink" aria-label="Kurz gesagt">
+      <p class="statement-text" id="statement">Piotr Trochowski war Fußballprofi und Nationalspieler. Seit einigen Jahren malt er, ohne Kunststudium und aus dem Bauch heraus. Seine Bilder sind laut und bunt. Gesichter tauchen darin auf und lösen sich wieder in Farbe auf.</p>
+      <div class="halfway" aria-hidden="true">
+        <svg class="halfway-line" viewBox="0 0 1000 10" preserveAspectRatio="none"><line x1="0" y1="5" x2="1000" y2="5" pathLength="1"/></svg>
+        <svg class="halfway-circle" viewBox="0 0 240 240"><circle cx="120" cy="120" r="116" pathLength="1"/><circle class="spot" cx="120" cy="120" r="3.5"/></svg>
+      </div>
+    </section>
+
+    <!-- 3 · Ausstellung: eine Wand zum Entlanggehen -->
+    <section class="walk" id="ausstellung" data-bg="wall" aria-label="Ausstellung A New Playground">
+      <div class="walk-sticky">
+        <div class="walk-track" id="walkTrack">
+          <div class="walk-intro">
+            <div class="runhead"><span>01</span><span>Ausstellung</span><span>MUMA Gallery, Hamburg</span></div>
+            <h2 class="display walk-title">A New<br>Playground</h2>
+            <div class="walk-copy">
+              <p>Im Oktober 2026 hat die MUMA Gallery in Hamburg die erste Einzelausstellung von Piotr Trochowski eröffnet. Fünf Bilder daraus hängen auch hier.</p>
+              <p class="small">Die Bilder hängen im richtigen Größenverhältnis zueinander. Ein Klick zeigt sie groß.</p>
+            </div>
+          </div>
+          <!-- Die Werke hängt das Script hier ein -->
+          <div class="walk-end">
+            <p class="small">Insgesamt</p>
+            <a class="walk-all" href="#werke"><span class="display" id="walkCount">25</span><span>Werke ansehen&nbsp;↓</span></a>
+            <a class="ext" href="https://mumagallery.com/muma-gallery-artists/piotr-trochowski/" target="_blank" rel="noopener">Ausstellung bei der MUMA Gallery&nbsp;↗</a>
+          </div>
+        </div>
+        <div class="walk-ui" aria-hidden="true">
+          <span class="walk-now" id="walkNow"></span>
+          <span class="walk-bar"><i id="walkBar"></i></span>
+          <span class="walk-hint">weiter scrollen&nbsp;→</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Werkverzeichnis -->
+    <section class="works" id="werke" data-bg="char" aria-labelledby="werkeTitle">
+      <div class="wrap">
+        <div class="runhead"><span>02</span><span>Werkverzeichnis</span><span id="worksMeta">25 Arbeiten</span></div>
+        <div class="works-head">
+          <h2 class="display" id="werkeTitle">Werke</h2>
+          <div class="works-intro">
+            <p>Alle Bilder, die gerade zu haben sind. Zum Blättern seitlich wischen, ein Klick öffnet das Werk groß, mit Maßen, Preis und der Möglichkeit, es anzufragen.</p>
+            <div class="view-switch" role="group" aria-label="Ansicht">
+              <button type="button" class="on" data-view="grid" aria-pressed="true">Bilder</button>
+              <button type="button" data-view="list" aria-pressed="false">Liste</button>
+            </div>
+          </div>
+        </div>
+        <div class="catalog" id="catalog">
+          <div class="strip-wrap" id="stripWrap">
+            <div class="strip-stage">
+              <div class="ambient" id="ambient" aria-hidden="true"><i></i><i></i></div>
+              <div class="bignum" aria-hidden="true"><span id="bigNum">01</span></div>
+              <div class="strip" id="catGrid" tabindex="0" role="region" aria-label="Werke, seitlich wischen oder mit den Pfeilen blättern"></div>
+            </div>
+            <div class="strip-ui">
+              <span class="strip-now" id="stripNow">01 / 25</span>
+              <span class="strip-bar" aria-hidden="true"><i id="stripBar"></i></span>
+              <span class="strip-btns">
+                <button type="button" id="stripPrev" aria-label="Zurück">←</button>
+                <button type="button" id="stripNext" aria-label="Weiter">→</button>
+              </span>
+            </div>
+          </div>
+          <ol class="cat-list" id="catList" hidden></ol>
+        </div>
+      </div>
+      <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <!-- 5 · Aus der Nähe -->
+    <section class="closeup" id="naehe" data-bg="black" aria-label="Aus der Nähe">
+      <div class="closeup-sticky">
+        <div class="closeup-stage">
+          <!-- data-img: Bild für den Zoom, data-detail: optional ein scharfer Ausschnitt, data-zoom: Vergrößerung (mindestens so viel, dass das Bild den Schirm füllt), data-focus: Zielpunkt in % -->
+          <button class="closeup-art" type="button" id="closeArt" data-open="w07" data-img="w07-zoom" data-zoom="2.3" data-focus="54 50" style="--ar: 847 / 1024" aria-label="Gedankentanz groß ansehen">
+            <img class="cu-full" alt="Gedankentanz, Piotr Trochowski" decoding="async">
+            <img class="cu-detail" alt="" decoding="async">
+          </button>
+        </div>
+        <div class="closeup-text">
+          <div class="runhead"><span>03</span><span>Aus der Nähe</span><span id="cuZoom">1,0×</span></div>
+          <h2 class="display cu-title">Aus der<br>Nähe</h2>
+          <p class="cu-caption"><i>Gedankentanz</i><br>Acryl auf Leinwand, 50 × 60 cm</p>
+          <p class="cu-end">Schicht über Schicht. Vor dem Original sieht man noch mehr davon.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Über -->
+    <section class="about" id="ueber" data-bg="pink" aria-labelledby="ueberTitle">
+      <div class="wrap">
+        <div class="runhead"><span>04</span><span>Über</span><span>Hamburg</span></div>
+        <h2 class="display about-title" id="ueberTitle">Über Piotr</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="lead">Nach seiner Karriere als Fußballprofi und deutscher Nationalspieler hat Piotr Trochowski angefangen zu malen. Beigebracht hat er sich alles selbst.</p>
+            <p>Er plant seine Bilder nicht lange. Sie entstehen beim Malen, mit kräftigen Farben, schnellen Bewegungen und Formen, die sich frei über die Leinwand verteilen. Perfekt muss dabei nichts werden, ihm geht es ums Ausprobieren.</p>
+            <p>Im Oktober 2026 hatte er in der MUMA Gallery in Hamburg seine erste Einzelausstellung, <i>A New Playground</i>.</p>
+          </div>
+          <aside class="about-side">
+            <figure class="about-fig">
+              <button type="button" data-open="w09" aria-label="Broken Memories groß ansehen"><img src="assets/img/works/w09-m.webp" width="668" height="900" alt="Broken Memories, Piotr Trochowski" loading="lazy" decoding="async"></button>
+              <figcaption><i>Broken Memories</i>, Acryl auf Leinwand, 50 × 70 cm</figcaption>
+            </figure>
+            <dl class="facts">
+              <div><dt>Vorher</dt><dd>Fußballprofi und Nationalspieler</dd></div>
+              <div><dt>Malerei</dt><dd>Autodidakt</dd></div>
+              <div><dt>2026</dt><dd><i>A New Playground</i>, MUMA Gallery Hamburg, erste Einzelausstellung</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · Kaufen -->
+    <section class="buy" id="kaufen" data-bg="char" aria-labelledby="kaufenTitle">
+      <div class="wrap">
+        <div class="runhead"><span>05</span><span>Kaufen</span><span>Originale</span></div>
+        <div class="buy-grid">
+          <div>
+            <h2 class="display" id="kaufenTitle">Ein Bild<br>kaufen</h2>
+            <p class="buy-lead">Alle Bilder sind Originale und direkt beim Künstler zu haben.</p>
+          </div>
+          <ol class="buy-steps">
+            <li><span class="n">1</span><div><h3>Bild aussuchen</h3><p>Klicken Sie auf ein Werk. Dort stehen Maße, Technik und Preis, soweit sie feststehen.</p></div></li>
+            <li><span class="n">2</span><div><h3>Anfragen oder kaufen</h3><p>Mit „Werk anfragen“ schreiben Sie direkt an Piotr Trochowski. Wo „Kaufen“ steht, bezahlen Sie sicher über Stripe.</p></div></li>
+            <li><span class="n">3</span><div><h3>Versand oder Übergabe</h3><p>Wie das Bild zu Ihnen kommt, besprechen wir danach persönlich mit Ihnen.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Kontakt -->
+    <section class="contact" id="kontakt" data-bg="ink" aria-labelledby="kontaktTitle">
+      <svg class="contact-circle" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="196" pathLength="1"/>
+        <circle class="spot" cx="200" cy="200" r="3"/>
+      </svg>
+      <div class="wrap">
+        <div class="runhead"><span>06</span><span>Kontakt</span><span>Anfragen</span></div>
+        <h2 class="display" id="kontaktTitle">Kontakt</h2>
+        <p class="contact-lead">Fragen zu einem Bild, zu Preisen oder zu Ausstellungen? Schreiben Sie einfach.</p>
+        <a class="contact-mail" id="mailLink" href="#">kontakt@ihre-domain.de</a>
+        <p class="contact-links">
+          <a id="instaLink" href="#" target="_blank" rel="noopener" hidden>Instagram&nbsp;↗</a>
+          <a href="https://mumagallery.com/muma-gallery-artists/piotr-trochowski/" target="_blank" rel="noopener">MUMA Gallery Hamburg&nbsp;↗</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-bg="ink">
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Piotr Trochowski</span>
+      <nav aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="agb.html">AGB</a>
+      </nav>
+      <a href="#top">Nach oben&nbsp;↑</a>
+    </div>
+  </footer>
+
+  <!-- Detailansicht -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <button class="lb-close" type="button" data-close>Schließen <span aria-hidden="true">✕</span></button>
+    <div class="lb-media" id="lbMedia">
+      <div class="lb-wrap" id="lbWrap"><img id="lbImg" alt=""></div>
+    </div>
+    <aside class="lb-label">
+      <p class="lb-num" id="lbNum">Nº 01 / 25</p>
+      <h2 class="lb-title" id="lbTitle">Titel</h2>
+      <p class="lb-artist">Piotr Trochowski</p>
+      <dl class="lb-details" id="lbDetails"></dl>
+      <p class="lb-ex" id="lbEx" hidden></p>
+      <div class="lb-colors" id="lbColors" aria-hidden="true"></div>
+      <p class="lb-price" id="lbPrice"></p>
+      <a class="lb-buy" id="lbBuy" href="#">Werk anfragen <span aria-hidden="true">→</span></a>
+      <p class="lb-note" id="lbNote"></p>
+      <button class="lb-room" id="lbRoom" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.2 6 8.6M12 3.2l6 5.4"/><rect x="4" y="8.6" width="16" height="11.4"/><path d="m7 17.2 3.6-4.2 2.6 2.7 2-1.9 2.4 3.4"/></svg>
+        <span>An Ihrer Wand ansehen<small id="lbRoomSub">In Originalgröße im Raum</small></span>
+      </button>
+      <div class="lb-nav">
+        <button type="button" id="lbPrev">← Vorheriges</button>
+        <button type="button" id="lbShare">Link kopieren</button>
+        <button type="button" id="lbNext">Nächstes →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- An Ihrer Wand: Raumansicht in Originalgröße, auf iPhone und iPad auch per AR -->
+  <div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomTitle" hidden>
+    <div class="room-scene" id="roomScene">
+      <div class="room-wall"></div>
+      <div class="room-light"></div>
+      <div class="room-floor"></div>
+      <svg class="room-draw room-fig" id="roomFig" viewBox="0 0 56 176" aria-hidden="true">
+        <ellipse cx="28" cy="10.6" rx="7.3" ry="9.8"/>
+        <path d="M24 20C24 23.6 22.6 25.2 19 26.4C13.5 28.2 9.6 29.8 8.4 34.6C7.2 40 7.2 50 7 58C6.8 68 6.4 76 6.2 84C6 88.5 6.4 93.6 8.4 94.6C10.4 95.4 11.6 93 11.8 89.5C11.8 100 12.6 112 13.8 124C14.4 131 14.2 136 14.6 142C15 150 16 158 16.6 165C16.8 168.5 16.2 171 14.8 172.6C14 173.6 14.4 175 16 175L24.4 175C25.6 175 25.9 173.8 25.6 172C25.2 150 26.4 120 27.5 98L28.5 98C29.6 120 30.8 150 30.4 172C30.1 173.8 30.4 175 31.6 175L40 175C41.6 175 42 173.6 41.2 172.6C39.8 171 39.2 168.5 39.4 165C40 158 41 150 41.4 142C41.8 136 41.6 131 42.2 124C43.4 112 44.2 100 44.2 89.5C44.4 93 45.6 95.4 47.6 94.6C49.6 93.6 50 88.5 49.8 84C49.6 76 49.2 68 49 58C48.8 50 48.8 40 47.6 34.6C46.4 29.8 42.5 28.2 37 26.4C33.4 25.2 32 23.6 32 20Z"/>
+        <path class="open" d="M12.3 42C12.7 58 12.3 76 11.8 89.5M43.7 42C43.3 58 43.7 76 44.2 89.5"/>
+      </svg>
+      <svg class="room-draw room-sofa" viewBox="0 0 200 80" aria-hidden="true">
+        <rect x="14" y="4" width="172" height="46" rx="4"/>
+        <rect x="17" y="8" width="82" height="38" rx="5"/><rect x="101" y="8" width="82" height="38" rx="5"/>
+        <rect x="15" y="44" width="85" height="13" rx="3"/><rect x="100" y="44" width="85" height="13" rx="3"/>
+        <rect x="4" y="57" width="192" height="9" rx="1.5"/>
+        <rect x="2" y="22" width="14" height="44" rx="4"/><rect x="184" y="22" width="14" height="44" rx="4"/>
+        <path d="M10.6 66h2.8l-.6 14h-1.6zM186.6 66h2.8l-.6 14h-1.6z"/>
+      </svg>
+      <p class="room-cap room-cap-fig" id="roomCapFig" aria-hidden="true">1,75 m</p>
+      <p class="room-cap room-cap-sofa" id="roomCapSofa" aria-hidden="true"><b>Sofa, 200 cm</b></p>
+      <figure class="room-art" id="roomArt">
+        <img id="roomImg" alt="">
+        <span class="dim dim-h" id="roomDimW"></span>
+        <span class="dim dim-v" id="roomDimH"></span>
+      </figure>
+    </div>
+    <header class="room-bar">
+      <div>
+        <p class="room-eyebrow">An Ihrer Wand</p>
+        <h2 class="room-title" id="roomTitle">Titel</h2>
+        <p class="room-size" id="roomSize"></p>
+      </div>
+      <button class="room-close" type="button" data-room-close>Schließen <span aria-hidden="true">✕</span></button>
+    </header>
+    <footer class="room-tools">
+      <div class="room-step">
+        <button type="button" id="roomPrev" aria-label="Vorheriges Werk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="room-count" id="roomCount" aria-live="polite">01 / 25</span>
+        <button type="button" id="roomNext" aria-label="Nächstes Werk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="room-walls-box">
+      <p class="room-wall-name">Wand <span id="roomWallName">Kalkweiß</span></p>
+      <div class="room-walls" role="radiogroup" aria-label="Wandfarbe">
+        <button type="button" role="radio" data-wall="kalk" style="--s:#e9e4dc" aria-label="Wand Kalkweiß"></button>
+        <button type="button" role="radio" data-wall="stein" style="--s:#bfbab2" aria-label="Wand Steingrau"></button>
+        <button type="button" role="radio" data-wall="salbei" style="--s:#a4ac99" aria-label="Wand Salbei"></button>
+        <button type="button" role="radio" data-wall="nacht" style="--s:#2c3441" aria-label="Wand Nachtblau"></button>
+        <button type="button" role="radio" data-wall="kohle" style="--s:#252428" aria-label="Wand Anthrazit"></button>
+      </div>
+      </div>
+      <div class="room-ar-box">
+        <button class="room-ar" type="button" id="roomAR" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z M3.5 7 12 11.5 20.5 7 M12 11.5v10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span id="roomARText">An Ihrer echten Wand (AR)</span>
+        </button>
+        <p class="room-note" id="roomNote"></p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/works.js"></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="assets/js/stage.js" defer></script>
+</body>
+</html>
