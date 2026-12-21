@@ -32,8 +32,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .t-brand { margin: 0; font-family: var(--cond); font-weight: 640; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .t-brand span { color: var(--muted); font-weight: 500; }
-.t-saved { margin: 0 0 0 auto; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); opacity: 0; transition: opacity .4s; }
-.t-saved.on { opacity: 1; }
+.t-done { margin: 0 0 0 auto; font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; transition: color .3s; }
+.t-done b { color: var(--paper); font-weight: 560; }
+.t-done.saved { color: var(--pink); }
 .t-link { font-size: 12px; font-weight: 560; letter-spacing: .14em; text-transform: uppercase; padding: 10px 0 8px; border-bottom: 1px solid var(--rule-hi); }
 .t-link:hover { border-color: var(--paper); }
 
@@ -128,7 +129,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 /* Leiste unten */
 .t-bar {
   position: fixed; inset: auto 0 0; z-index: 5; height: calc(var(--bar) + env(safe-area-inset-bottom));
-  padding: 0 var(--m) env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 var(--m) env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: flex-start; gap: 16px;
   background: var(--ink); border-top: 1px solid var(--rule);
 }
 .t-progress { position: absolute; left: 0; right: 0; top: -1px; height: 2px; }
@@ -139,9 +140,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .t-step button:hover { background: var(--paper); color: var(--ink); }
 #tPrev:hover svg { transform: translateX(-3px); } #tNext:hover svg { transform: translateX(3px); }
 .t-step button:disabled { opacity: .3; pointer-events: none; }
-.t-count { display: flex; align-items: center; padding: 0 14px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); font-size: 12px; font-weight: 500; letter-spacing: .12em; font-variant-numeric: tabular-nums; color: rgba(236, 231, 223, .72); white-space: nowrap; }
-.t-done { margin: 0; font-size: 13px; color: var(--muted); text-align: right; }
-.t-done b { color: var(--paper); font-weight: 560; }
+.t-count { display: flex; justify-content: center; min-width: 74px; align-items: center; padding: 0 14px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); font-size: 12px; font-weight: 500; letter-spacing: .12em; font-variant-numeric: tabular-nums; color: rgba(236, 231, 223, .72); white-space: nowrap; }
 
 /* Großansicht */
 .t-zoom { position: fixed; inset: 0; z-index: 20; background: rgba(9, 8, 10, .97); display: grid; place-items: center; padding: 16px; }
@@ -163,7 +162,13 @@ button:focus-visible, summary:focus-visible { outline: 1px solid var(--pink); ou
   .t-step button { width: 46px; height: 44px; }
   .t-count { padding: 0 10px; font-size: 11px; }
   .t-done { font-size: 12px; }
+  .t-head { gap: 12px; }
   .t-slide { gap: 14px; padding-top: 14px; }
   .t-grid { gap: 12px 12px; }
+}
+/* Ganz schmale Handys: unten rechts bleibt Platz für das Netlify-Schild */
+@media (max-width: 360px) {
+  .t-count { display: none; }
+  .t-step button { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

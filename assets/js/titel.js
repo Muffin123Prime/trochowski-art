@@ -35,17 +35,16 @@
     .concat(WORKS.filter(function (w) { return fromWork(w).title; }));
   var firstNamed = WORKS.filter(function (w) { return !fromWork(w).title; }).length;
 
-  var savedEl = $("#tSaved"), savedT;
+  // Speichern; kurz "Gespeichert" oben anzeigen, dann wieder den Zähler
+  var doneEl = $("#tDone"), savedT, flashing = false;
   function persist() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(data));
-      savedEl.textContent = "Gespeichert";
-    } catch (e) {
-      savedEl.textContent = "Nicht gespeichert";
-    }
-    savedEl.classList.add("on");
+    var ok = true;
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { ok = false; }
+    flashing = true;
+    doneEl.textContent = ok ? "Gespeichert ✓" : "Nicht gespeichert";
+    doneEl.classList.add("saved");
     clearTimeout(savedT);
-    savedT = setTimeout(function () { savedEl.classList.remove("on"); }, 1400);
+    savedT = setTimeout(function () { flashing = false; doneEl.classList.remove("saved"); updateDone(); }, 1100);
     updateDone();
   }
 
@@ -229,14 +228,14 @@
   }
   function updateDone() {
     var n = named();
-    $("#tDone").innerHTML = "<b>" + n + "</b> von " + WORKS.length + " benannt";
+    if (!flashing) doneEl.innerHTML = "<b>" + n + "</b> von " + WORKS.length + " benannt";
     $("#tProgress").style.width = (n / WORKS.length * 100) + "%";
   }
   function setCur(i) {
     if (i === cur && slides[i].dataset.seen) return;
     cur = i;
     slides[i].dataset.seen = "1";
-    $("#tCount").textContent = i < order.length ? pad(i + 1) + " / " + pad(order.length) : "Übersicht";
+    $("#tCount").textContent = i < order.length ? pad(i + 1) + " / " + pad(order.length) : "Ende";
     prevB.disabled = i === 0;
     nextB.disabled = i === total - 1;
     if (i === total - 1) renderList();
