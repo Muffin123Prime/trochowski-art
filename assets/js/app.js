@@ -79,6 +79,27 @@
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
   $$(".halfway, .contact").forEach(function (el) { io.observe(el); });
 
+  /* ---------- Pinselstrich: Mittellinie mit Anstoßkreis (malt sich beim Hinscrollen) ---------- */
+  var hwSvg = $("#halfwayBrush"), hwW = 0;
+  function layoutHalfway() {
+    if (!hwSvg || !window.brush) return;
+    var r = hwSvg.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+    if (!W || !H || Math.abs(W - hwW) < 2) return;
+    hwW = W;
+    var bw = W < 640 ? 6 : 9, cr = H / 2 - bw * 1.4;
+    hwSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    window.brush(hwSvg, { w: bw, shapes: [
+      { type: "line", x1: bw * 2, y1: H / 2, x2: W - bw * 2, y2: H / 2, bow: bw * 0.5, delay: 0, dur: 1.5 },
+      { type: "circle", cx: W / 2, cy: H / 2, r: cr, delay: 0.95, dur: 1.35 },
+      { type: "dot", cx: W / 2, cy: H / 2, r: bw * 0.85, delay: 2.2 }
+    ] });
+  }
+  var ctSvg = $("#contactBrush");
+  if (ctSvg && window.brush) window.brush(ctSvg, { w: 2.2, rough: 0.8, shapes: [
+    { type: "circle", cx: 200, cy: 200, r: 194, over: 0.08, delay: 0.1, dur: 2.2 },
+    { type: "dot", cx: 200, cy: 200, r: 2.4, delay: 2.2 }
+  ] });
+
   /* ---------- 01 Ausstellung: Wand ---------- */
   var walk = $("#ausstellung"), track = $("#walkTrack"), walkEnd = track && $(".walk-end", track);
   var shown = WORKS.map(function (w, i) { return { w: w, i: i, s: cm(w.size) }; }).filter(function (o) { return o.w.exhibition && o.s; });
@@ -404,6 +425,7 @@
   /* ---------- Messen ---------- */
   function absTop(el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
   function measure() {
+    layoutHalfway();
     layoutWalk();
     layoutClose();
     layoutStrip();
@@ -909,7 +931,7 @@
   var started = Date.now(), done = false;
   function finish() {
     if (done) return; done = true;
-    var wait = Math.max(0, (reduced ? 300 : 1750) - (Date.now() - started));
+    var wait = Math.max(0, (reduced ? 300 : 2100) - (Date.now() - started));
     setTimeout(function () {
       root.classList.add("loaded");
       window.dispatchEvent(new Event("tro:loaded"));

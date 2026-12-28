@@ -133,7 +133,7 @@ body.menu-open { overflow: hidden; }
   transition: opacity .9s var(--ease) .15s, visibility 0s 1.1s;
 }
 html:not(.js) .loader { display: none; }
-.loader-pitch { width: min(92vw, 1000px); height: auto; overflow: visible; transition: transform 1.1s var(--ease); }
+.loader-pitch { width: min(92vw, 1000px); height: auto; aspect-ratio: 1000 / 400; overflow: visible; transition: transform 1.1s var(--ease); color: rgba(236, 231, 223, .8); }
 .loader-pitch line, .loader-pitch .ld-circle { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; }
 .ld-line { animation: draw 1.2s var(--ease) .1s forwards; }
 .ld-circle { animation: draw 1.1s var(--ease) .55s forwards; transform-origin: 500px 200px; transform: rotate(-90deg); }
@@ -206,16 +206,19 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
 
 .halfway { position: relative; height: clamp(160px, 22vw, 280px); margin: 22vh calc(var(--m) * -1) 0; }
 .halfway svg { position: absolute; overflow: visible; }
-.halfway-line { left: 0; top: 50%; width: 100%; height: 2px; }
-.halfway-circle { left: 50%; top: 0; height: 100%; width: auto; aspect-ratio: 1; transform: translateX(-50%); }
-.halfway line, .halfway circle, .contact-circle circle {
-  fill: none; stroke: var(--rule-hi); stroke-width: 1; vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s var(--ease);
+.halfway-brush { inset: 0; width: 100%; height: 100%; color: rgba(236, 231, 223, .62); }
+.contact-circle { color: rgba(236, 231, 223, .34); }
+/* Pinselstrich (assets/js/brush.js): die Maske gibt den Strich nach und nach frei */
+.br-reveal { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01; opacity: 0; }
+.paint .br-reveal, .halfway.in .br-reveal, .contact.in .br-reveal { animation: brush-draw var(--t, 1.4s) cubic-bezier(.62, .02, .3, 1) var(--d, 0s) forwards; }
+.br-dot { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); }
+.paint .br-dot, .halfway.in .br-dot, .contact.in .br-dot { animation: brush-dot .45s var(--out) var(--d, 0s) forwards; }
+@keyframes brush-draw { 0% { stroke-dashoffset: 1.01; opacity: 0; } 3% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes brush-dot { to { opacity: .85; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .br-reveal { stroke-dashoffset: 0; opacity: 1; animation: none !important; }
+  .br-dot { opacity: .85; transform: none; animation: none !important; }
 }
-.halfway-circle circle { transition-delay: .5s; transform: rotate(-90deg); transform-origin: 120px 120px; }
-.halfway .spot, .contact-circle .spot { fill: var(--rule-hi); stroke: none; opacity: 0; transition: opacity .6s ease 1.6s; }
-.halfway.in line, .halfway.in circle, .contact.in .contact-circle circle { stroke-dashoffset: 0; }
-.halfway.in .spot, .contact.in .contact-circle .spot { opacity: 1; }
 
 /* ---------- 01 Ausstellung: die Wand ---------- */
 .walk { position: relative; height: 400vh; }

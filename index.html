@@ -21,13 +21,10 @@
 
   <!-- Intro: Mittellinie und Anstoßkreis -->
   <div class="loader" aria-hidden="true">
-    <svg class="loader-pitch" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet">
-      <line class="ld-line" x1="0" y1="200" x2="1000" y2="200" pathLength="1"/>
-      <circle class="ld-circle" cx="500" cy="200" r="92" pathLength="1"/>
-      <circle class="ld-dot" cx="500" cy="200" r="4"/>
-    </svg>
+    <svg class="loader-pitch" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet"></svg>
     <p class="loader-name">Piotr Trochowski</p>
   </div>
+  <script src="assets/js/brush.js"></script>
 
   <canvas id="stage" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
@@ -64,8 +61,7 @@
     <section class="statement" data-bg="ink" aria-label="Kurz gesagt">
       <p class="statement-text" id="statement">Trochowskis Werke entstehen aus dem Moment heraus – kräftige Farben, dynamische Gesten und freie Kompositionen prägen seine Bildsprache.</p>
       <div class="halfway" aria-hidden="true">
-        <svg class="halfway-line" viewBox="0 0 1000 10" preserveAspectRatio="none"><line x1="0" y1="5" x2="1000" y2="5" pathLength="1"/></svg>
-        <svg class="halfway-circle" viewBox="0 0 240 240"><circle cx="120" cy="120" r="116" pathLength="1"/><circle class="spot" cx="120" cy="120" r="3.5"/></svg>
+        <svg class="halfway-brush" id="halfwayBrush"></svg>
       </div>
     </section>
 
@@ -187,10 +183,7 @@
 
     <!-- 8 · Kontakt -->
     <section class="contact" id="kontakt" data-bg="ink" aria-labelledby="kontaktTitle">
-      <svg class="contact-circle" viewBox="0 0 400 400" aria-hidden="true">
-        <circle cx="200" cy="200" r="196" pathLength="1"/>
-        <circle class="spot" cx="200" cy="200" r="3"/>
-      </svg>
+      <svg class="contact-circle" id="contactBrush" viewBox="0 0 400 400" aria-hidden="true"></svg>
       <div class="wrap">
         <div class="runhead"><span>06</span><span>Kontakt</span><span>Anfragen</span></div>
         <h2 class="display" id="kontaktTitle">Kontakt</h2>
