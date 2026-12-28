@@ -37,23 +37,15 @@
   <!-- Navigation -->
   <header class="nav" id="nav">
     <a class="wordmark" href="#top">Piotr Trochowski</a>
-    <nav class="nav-links" aria-label="Hauptnavigation">
+    <nav class="nav-links" id="chapters" aria-label="Kapitel">
       <a href="#ausstellung">Ausstellung</a>
       <a href="#werke">Werke</a>
-      <a href="#ueber">Über</a>
+      <a href="#naehe">Aus der Nähe</a>
+      <a href="#ueber">Über Piotr</a>
+      <a href="#kaufen">Kaufen</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
-    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
   </header>
-  <div class="menu" id="menu" hidden>
-    <nav aria-label="Menü">
-      <a href="#ausstellung"><small>01</small>Ausstellung</a>
-      <a href="#werke"><small>02</small>Werke</a>
-      <a href="#ueber"><small>03</small>Über</a>
-      <a href="#kaufen"><small>04</small>Kaufen</a>
-      <a href="#kontakt"><small>05</small>Kontakt</a>
-    </nav>
-  </div>
 
   <main id="top">
 
@@ -63,7 +55,6 @@
       <div class="hero-fallback" aria-hidden="true"></div>
       <span class="hover-tag" id="hoverTag" aria-hidden="true"></span>
       <div class="hero-foot">
-        <p>Malerei<br>Acryl auf Leinwand</p>
         <p class="hero-show">Zuletzt ausgestellt<br><a href="#ausstellung"><i>A New Playground</i>, MUMA Gallery Hamburg</a></p>
         <p class="hero-scroll"><span>Scrollen</span><i></i></p>
       </div>
@@ -71,7 +62,7 @@
 
     <!-- 2 · Kurz gesagt -->
     <section class="statement" data-bg="ink" aria-label="Kurz gesagt">
-      <p class="statement-text" id="statement">Piotr Trochowski war Fußballprofi und Nationalspieler. Seit einigen Jahren malt er, ohne Kunststudium und aus dem Bauch heraus. Seine Bilder sind laut und bunt. Gesichter tauchen darin auf und lösen sich wieder in Farbe auf.</p>
+      <p class="statement-text" id="statement">Trochowskis Werke entstehen aus dem Moment heraus – kräftige Farben, dynamische Gesten und freie Kompositionen prägen seine Bildsprache.</p>
       <div class="halfway" aria-hidden="true">
         <svg class="halfway-line" viewBox="0 0 1000 10" preserveAspectRatio="none"><line x1="0" y1="5" x2="1000" y2="5" pathLength="1"/></svg>
         <svg class="halfway-circle" viewBox="0 0 240 240"><circle cx="120" cy="120" r="116" pathLength="1"/><circle class="spot" cx="120" cy="120" r="3.5"/></svg>
@@ -85,10 +76,6 @@
           <div class="walk-intro">
             <div class="runhead"><span>01</span><span>Ausstellung</span><span>MUMA Gallery, Hamburg</span></div>
             <h2 class="display walk-title">A New<br>Playground</h2>
-            <div class="walk-copy">
-              <p>Im Oktober 2026 hat die MUMA Gallery in Hamburg die erste Einzelausstellung von Piotr Trochowski eröffnet. Fünf Bilder daraus hängen auch hier.</p>
-              <p class="small">Die Bilder hängen im richtigen Größenverhältnis zueinander. Ein Klick zeigt sie groß.</p>
-            </div>
           </div>
           <!-- Die Werke hängt das Script hier ein -->
           <div class="walk-end">
@@ -112,7 +99,6 @@
         <div class="works-head">
           <h2 class="display" id="werkeTitle">Werke</h2>
           <div class="works-intro">
-            <p>Alle Bilder, die gerade zu haben sind. Zum Blättern seitlich wischen, ein Klick öffnet das Werk groß, mit Maßen, Preis und der Möglichkeit, es anzufragen.</p>
             <div class="view-switch" role="group" aria-label="Ansicht">
               <button type="button" class="on" data-view="grid" aria-pressed="true">Bilder</button>
               <button type="button" data-view="list" aria-pressed="false">Liste</button>
@@ -123,7 +109,6 @@
           <div class="strip-wrap" id="stripWrap">
             <div class="strip-stage">
               <div class="ambient" id="ambient" aria-hidden="true"><i></i><i></i></div>
-              <div class="bignum" aria-hidden="true"><span id="bigNum">01</span></div>
               <div class="strip" id="catGrid" tabindex="0" role="region" aria-label="Werke, seitlich wischen oder mit den Pfeilen blättern"></div>
             </div>
             <div class="strip-ui">
@@ -155,7 +140,6 @@
           <div class="runhead"><span>03</span><span>Aus der Nähe</span><span id="cuZoom">1,0×</span></div>
           <h2 class="display cu-title">Aus der<br>Nähe</h2>
           <p class="cu-caption"><i>Gedankentanz</i><br>Acryl auf Leinwand, 50 × 60 cm</p>
-          <p class="cu-end">Schicht über Schicht. Vor dem Original sieht man noch mehr davon.</p>
         </div>
       </div>
     </section>
@@ -167,20 +151,17 @@
         <h2 class="display about-title" id="ueberTitle">Über Piotr</h2>
         <div class="about-grid">
           <div class="about-text">
-            <p class="lead">Nach seiner Karriere als Fußballprofi und deutscher Nationalspieler hat Piotr Trochowski angefangen zu malen. Beigebracht hat er sich alles selbst.</p>
-            <p>Er plant seine Bilder nicht lange. Sie entstehen beim Malen, mit kräftigen Farben, schnellen Bewegungen und Formen, die sich frei über die Leinwand verteilen. Perfekt muss dabei nichts werden, ihm geht es ums Ausprobieren.</p>
-            <p>Im Oktober 2026 hatte er in der MUMA Gallery in Hamburg seine erste Einzelausstellung, <i>A New Playground</i>.</p>
+            <p class="lead">Nach einer außergewöhnlichen Karriere als Profifußballer und deutscher Nationalspieler widmet sich Piotr Trochowski seit einigen Jahren mit großer Leidenschaft der Malerei. Im kreativen Schaffensprozess hat er einen Ort uneingeschränkter Freiheit gefunden – und genau diese Freiheit spiegelt sich in seinen Werken wider.</p>
+            <p>Als Autodidakt malt Trochowski intuitiv und authentisch – und genau darin liegt die besondere Kraft seiner Arbeiten. Seine Bilder sind wild, verspielt und sprechen den Betrachter unmittelbar auf einer emotionalen Ebene an.</p>
+            <h3 class="about-sub">Kreative Freiheit</h3>
+            <p>Wo früher Leistungsdruck, Disziplin und feste Regeln seinen Alltag bestimmten, stehen heute Experimente, Neugier und die kreative Freiheit im Mittelpunkt. Als Maler geht es Piotr Trochowski nicht darum, Perfektion zu erreichen, sondern sich selbst im kreativen Prozess immer wieder neu zu erforschen und zu erfinden. Genau diese Offenheit macht seine Kunst so authentisch und lebendig.</p>
+            <p class="about-src">Text: <a href="https://mumagallery.com/piotr-trochowski/" target="_blank" rel="noopener">MUMA Gallery Hamburg</a></p>
           </div>
           <aside class="about-side">
             <figure class="about-fig">
               <button type="button" data-open="w09" aria-label="Broken Memories groß ansehen"><img src="assets/img/works/w09-m.webp" width="668" height="900" alt="Broken Memories, Piotr Trochowski" loading="lazy" decoding="async"></button>
               <figcaption><i>Broken Memories</i>, Acryl auf Leinwand, 50 × 70 cm</figcaption>
             </figure>
-            <dl class="facts">
-              <div><dt>Vorher</dt><dd>Fußballprofi und Nationalspieler</dd></div>
-              <div><dt>Malerei</dt><dd>Autodidakt</dd></div>
-              <div><dt>2026</dt><dd><i>A New Playground</i>, MUMA Gallery Hamburg, erste Einzelausstellung</dd></div>
-            </dl>
           </aside>
         </div>
       </div>
@@ -240,6 +221,7 @@
     <button class="lb-close" type="button" data-close>Schließen <span aria-hidden="true">✕</span></button>
     <div class="lb-media" id="lbMedia">
       <div class="lb-wrap" id="lbWrap"><img id="lbImg" alt=""></div>
+      <p class="lb-zoom-hint" id="lbZoomHint" aria-hidden="true"></p>
     </div>
     <aside class="lb-label">
       <p class="lb-num" id="lbNum">Nº 01 / 25</p>

@@ -157,12 +157,10 @@
   var bigNum = $("#bigNum"), amb = $$("#ambient i"), ambOn = 0, center = -1, stTick = false;
   if (catGrid) {
     catGrid.innerHTML = WORKS.map(function (w, i) {
-      var meta = [w.size, w.status === "verkauft" ? "Verkauft" : (typeof w.price === "number" ? euro.format(w.price) : "")].filter(Boolean).join(" · ") || "Preis auf Anfrage";
       return '<figure class="piece" data-idx="' + i + '" style="--r:' + (w.w / w.h).toFixed(4) + ";--ar:" + w.w + "/" + w.h + '"><div class="piece-in">' +
         '<span class="glow" aria-hidden="true" style="background-image:url(&quot;' + glowSrc(w.id) + '&quot;)"></span>' +
         '<button class="frame" type="button" style="--ar:' + w.w + "/" + w.h + ";--avg:" + w.avg + '" aria-label="Nº ' + pad(i + 1) + ", " + esc(w.title) + ' groß ansehen">' +
           '<img src="' + src(w.id) + '" alt="' + esc(w.title) + ", " + esc(SITE.artist || "") + '" width="' + w.w + '" height="' + w.h + '" loading="lazy" decoding="async" draggable="false"><span class="shade"></span></button>' +
-        '<figcaption><span class="num">' + pad(i + 1) + '</span><span class="t' + (untitled(w) ? " untitled" : "") + '">' + esc(w.title) + '</span><span class="meta">' + esc(meta) + "</span></figcaption>" +
       "</div></figure>";
     }).join("");
     pieces = $$(".piece", catGrid);
@@ -430,10 +428,28 @@
   }
   if (menuBtn) menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
   if (menu) menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  var navLinks = $$(".nav-links a");
+  var navLinks = $$(".nav-links a"), chapterBar = $("#chapters");
+  // Kapitel antippen: direkt hinspringen (ohne langes Durchscrollen)
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var t = $(a.getAttribute("href"));
+      if (!t) return;
+      e.preventDefault();
+      window.scrollTo({ top: absTop(t), behavior: "instant" });
+      if (history.replaceState) history.replaceState(null, "", a.getAttribute("href"));
+      nav.classList.remove("hide");
+    });
+  });
   var sio = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      if (en.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+      if (!en.isIntersecting) return;
+      navLinks.forEach(function (a) {
+        var on = a.getAttribute("href") === "#" + en.target.id;
+        a.classList.toggle("active", on);
+        if (on && chapterBar && chapterBar.scrollWidth > chapterBar.clientWidth + 4) {
+          chapterBar.scrollTo({ left: a.offsetLeft - (chapterBar.clientWidth - a.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+        }
+      });
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main section[id]").forEach(function (s) { sio.observe(s); });
@@ -448,6 +464,7 @@
       else if (sy < lastY - 4 || sy < 160) nav.classList.remove("hide");
     }
     lastY = sy;
+    if (nav) nav.classList.toggle("solid", sy > 40);
     renderNav(sy);
     renderWalk(sy);
     renderClose(sy);
@@ -498,7 +515,7 @@
 
   /* ---------- Detailansicht ---------- */
   var lb = $("#lightbox"), lbImg = $("#lbImg"), lbWrap = $("#lbWrap");
-  var cur = -1, lastTrigger = null, closeTimer = null;
+  var cur = -1, lastTrigger = null, closeTimer = null, keepY = 0, resetZoom = function () {};
 
   function fill(i) {
     var w = WORKS[i]; cur = i;
@@ -525,7 +542,7 @@
       buy.href = mailto(subject);
       note.textContent = st === "verkauft" ? "" : "Sie schreiben direkt an Piotr Trochowski und bekommen alle Details zu diesem Bild.";
     }
-    lbWrap.classList.remove("zoom");
+    resetZoom();
     lbImg.alt = w.title + ", " + (SITE.artist || "");
     lbImg.width = w.w; lbImg.height = w.h;
     lbImg.src = src(w.id);
@@ -539,6 +556,7 @@
     if (!WORKS[i]) return;
     clearTimeout(closeTimer);
     lastTrigger = trigger || document.activeElement;
+    if (lb.hidden) keepY = window.scrollY;
     fill(i);
     lb.hidden = false;
     document.body.classList.add("lb-open");
@@ -556,6 +574,9 @@
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     showInStrip(cur);
     if (lastTrigger && lastTrigger.focus) lastTrigger.focus({ preventScroll: true });
+    // Manche Handys (iPhone) springen nach dem Schließen nach oben: zurück an dieselbe Stelle
+    var back = function () { if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo({ top: keepY, behavior: "instant" }); };
+    back(); requestAnimationFrame(back); setTimeout(back, 120);
   }
   function step(d) { fill((cur + d + WORKS.length) % WORKS.length); }
 
@@ -573,21 +594,87 @@
       else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { toast("Link kopiert"); }, function () { toast(url); }); }
       else toast(url);
     });
-    lbWrap.addEventListener("click", function (e) {
-      if (lbWrap.classList.contains("zoom")) { lbWrap.classList.remove("zoom"); return; }
-      origin(e); lbWrap.classList.add("zoom");
-    });
-    lbWrap.addEventListener("pointermove", function (e) { if (lbWrap.classList.contains("zoom")) origin(e); });
-    function origin(e) {
-      var r = lbWrap.getBoundingClientRect();
-      lbImg.style.setProperty("--ox", clamp((e.clientX - r.left) / r.width * 100, 0, 100) + "%");
-      lbImg.style.setProperty("--oy", clamp((e.clientY - r.top) / r.height * 100, 0, 100) + "%");
+    /* Zoom in der Detailansicht */
+    var Z = { s: 1, x: 0, y: 0 }, pts = {}, nPts = 0, pinch = null, pan = null, moved = false, downT = 0, zHint = $("#lbZoomHint");
+    function applyZ(anim) {
+      lbImg.style.transition = anim ? "" : "none";
+      lbImg.style.transform = Z.s > 1 ? "translate3d(" + Z.x.toFixed(1) + "px," + Z.y.toFixed(1) + "px,0) scale(" + Z.s.toFixed(3) + ")" : "";
+      lbWrap.classList.toggle("zoom", Z.s > 1);
+      if (zHint) zHint.textContent = Z.s > 1 ? "Zum Verkleinern tippen" : (finePointer ? "Zum Vergrößern klicken oder Mausrad" : "Zum Vergrößern tippen oder mit zwei Fingern");
     }
+    function clampZ() {
+      var mx = lbWrap.clientWidth * (Z.s - 1) / 2, my = lbWrap.clientHeight * (Z.s - 1) / 2;
+      Z.x = clamp(Z.x, -mx, mx); Z.y = clamp(Z.y, -my, my);
+    }
+    function zoomAt(ns, cx, cy) {
+      var r = lbWrap.getBoundingClientRect(), px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2);
+      ns = clamp(ns, 1, 5);
+      Z.x = px - (px - Z.x) * ns / Z.s; Z.y = py - (py - Z.y) * ns / Z.s; Z.s = ns;
+      if (Z.s < 1.02) { Z.s = 1; Z.x = 0; Z.y = 0; }
+      clampZ();
+    }
+    resetZoom = function () { Z = { s: 1, x: 0, y: 0 }; pts = {}; nPts = 0; pinch = pan = null; applyZ(false); };
+    function two() { var k = Object.keys(pts); return [pts[k[0]], pts[k[1]]]; }
+    lbWrap.addEventListener("pointerdown", function (e) {
+      if (e.button > 0) return;
+      try { lbWrap.setPointerCapture(e.pointerId); } catch (err) {}
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY }; nPts = Object.keys(pts).length;
+      if (nPts === 2) {
+        var p = two();
+        pinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1, s: Z.s, mx: (p[0].x + p[1].x) / 2, my: (p[0].y + p[1].y) / 2, x: Z.x, y: Z.y };
+        moved = true;
+      } else if (nPts === 1) {
+        pan = { x: e.clientX, y: e.clientY, zx: Z.x, zy: Z.y }; moved = false; downT = Date.now();
+      }
+    });
+    lbWrap.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (nPts >= 2 && pinch) {
+        var p = two(), d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
+        Z.s = pinch.s; Z.x = pinch.x + (mx - pinch.mx); Z.y = pinch.y + (my - pinch.my);
+        zoomAt(pinch.s * d / pinch.d, mx, my);
+        applyZ(false);
+      } else if (pan) {
+        var dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+        if (Z.s > 1) { Z.x = pan.zx + dx; Z.y = pan.zy + dy; clampZ(); applyZ(false); }
+      }
+    });
+    function up(e) {
+      if (!pts[e.pointerId]) return;
+      var start = pan;
+      delete pts[e.pointerId]; nPts = Object.keys(pts).length;
+      if (nPts < 2) pinch = null;
+      if (nPts === 1) { var k = Object.keys(pts)[0]; pan = { x: pts[k].x, y: pts[k].y, zx: Z.x, zy: Z.y }; return; }
+      pan = null;
+      if (e.type === "pointercancel") return;
+      if (!moved && start && Date.now() - downT < 500) {
+        // Tippen: rein oder raus
+        if (Z.s > 1) { Z = { s: 1, x: 0, y: 0 }; } else { zoomAt(2.5, e.clientX, e.clientY); }
+        applyZ(true);
+      } else if (start && Z.s === 1) {
+        // Wischen ohne Zoom: nächstes oder vorheriges Bild
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1);
+      }
+    }
+    lbWrap.addEventListener("pointerup", up);
+    lbWrap.addEventListener("pointercancel", up);
+    lbWrap.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoomAt(Z.s * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0022)), e.clientX, e.clientY);
+      applyZ(false);
+    }, { passive: false });
+    // iPhone: das Zoomen der ganzen Seite in der Detailansicht verhindern, das Bild zoomt selbst
+    ["gesturestart", "gesturechange"].forEach(function (t) { lb.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });
+    applyZ(false);
     var sx = 0, sy0 = 0, media = $("#lbMedia");
     media.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy0 = e.touches[0].clientY; }, { passive: true });
     media.addEventListener("touchend", function (e) {
+      if (e.target.closest && e.target.closest("#lbWrap")) return;
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy0;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && !lbWrap.classList.contains("zoom")) step(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
     }, { passive: true });
     document.addEventListener("keydown", function (e) {
       if (document.body.classList.contains("room-open")) return;
