@@ -188,7 +188,28 @@
         <div class="runhead"><span>06</span><span>Kontakt</span><span>Anfragen</span></div>
         <h2 class="display" id="kontaktTitle">Kontakt</h2>
         <p class="contact-lead">Fragen zu einem Bild, zu Preisen oder zu Ausstellungen? Schreiben Sie einfach.</p>
-        <a class="contact-mail" id="mailLink" href="#">kontakt@ihre-domain.de</a>
+        <form class="cform" id="cform" name="kontakt" method="POST" action="/" data-netlify="true" netlify-honeypot="firma" novalidate>
+          <input type="hidden" name="form-name" value="kontakt">
+          <p class="cf-hp" aria-hidden="true"><label>Firma <input name="firma" tabindex="-1" autocomplete="off"></label></p>
+          <div class="cf-row">
+            <label class="cf-field"><span>Name</span><input name="name" autocomplete="name" required></label>
+            <label class="cf-field"><span>E-Mail</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+          </div>
+          <div class="cf-row">
+            <label class="cf-field"><span>Telefon <em>freiwillig</em></span><input type="tel" name="telefon" autocomplete="tel"></label>
+            <label class="cf-field cf-select"><span>Worum geht es?</span>
+              <select name="thema" id="cfThema"><option>Allgemeine Anfrage</option><option>Ausstellung / Presse</option></select>
+            </label>
+          </div>
+          <label class="cf-field cf-msg"><span>Nachricht</span><textarea name="nachricht" rows="4" required></textarea></label>
+          <div class="cf-foot">
+            <p class="cf-note">Ihre Angaben werden nur zur Beantwortung Ihrer Anfrage verwendet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+            <button type="submit" class="cf-send"><span class="cf-label">Nachricht senden</span> <span class="cf-arrow" aria-hidden="true">→</span></button>
+          </div>
+          <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+        </form>
+        <p class="cf-or">Oder direkt per E-Mail:</p>
+        <a class="contact-mail" id="mailLink" href="#">E-Mail schreiben</a>
         <p class="contact-links">
           <a id="instaLink" href="#" target="_blank" rel="noopener" hidden>Instagram&nbsp;↗</a>
           <a href="https://mumagallery.com/muma-gallery-artists/piotr-trochowski/" target="_blank" rel="noopener">MUMA Gallery Hamburg&nbsp;↗</a>

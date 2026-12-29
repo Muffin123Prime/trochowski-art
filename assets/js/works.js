@@ -18,7 +18,7 @@
 
 window.SITE = {
   artist: "Piotr Trochowski",
-  email: "kontakt@ihre-domain.de",   // TODO: echte E-Mail-Adresse eintragen
+  email: "piotr.trochowski1515@gmail.com",
   instagram: "",                      // TODO: z. B. "https://www.instagram.com/..."
   gallery: { name: "MUMA Gallery", city: "Hamburg", url: "https://mumagallery.com/muma-gallery-artists/piotr-trochowski/" }
 };

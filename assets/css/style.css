@@ -477,7 +477,7 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
 .contact .display { font-size: clamp(76px, 12vw, 220px); margin: 5vh 0 6vh; }
 .contact-lead { color: var(--muted); max-width: 26em; }
 .contact-mail {
-  display: inline-block; margin-top: 28px; font-family: var(--cond); font-weight: 560; font-size: clamp(40px, 7.4vw, 132px); line-height: .95;
+  display: inline-block; margin-top: 28px; font-family: var(--cond); font-weight: 560; font-size: clamp(26px, 5vw, 92px); line-height: .95;
   letter-spacing: -.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; text-decoration-color: var(--rule-hi);
   transition: text-decoration-color .3s; overflow-wrap: anywhere;
 }
@@ -808,4 +808,45 @@ body.legal-page { background: var(--ink); color: var(--paper); }
   .piece-in { opacity: 1; transform: none; }
   .piece figcaption { opacity: 1; }
   .room.hang .room-art { animation: none; }
+}
+
+/* Kontaktformular */
+.cform { margin: 7vh 0 0; max-width: 980px; display: grid; gap: 34px; position: relative; z-index: 1; }
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 48px; }
+.cf-field { display: grid; gap: 10px; }
+.cf-field > span { font-size: 13px; letter-spacing: .02em; color: var(--muted); transition: color .2s; }
+.cf-field em { font-style: normal; opacity: .6; margin-left: 6px; }
+.cform input, .cform select, .cform textarea {
+  font-family: "Newsreader", Georgia, serif; font-size: 22px; color: var(--fg);
+  background: transparent; border: 0; border-bottom: 1px solid var(--rule-hi); border-radius: 0;
+  padding: 4px 0 12px; width: 100%; outline: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .25s;
+}
+.cform textarea { resize: vertical; line-height: 1.45; min-height: 3.2em; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { border-bottom-color: var(--pink); }
+.cf-field.cf-err > span { color: var(--pink); }
+.cf-field.cf-err input, .cf-field.cf-err textarea { border-bottom-color: var(--pink); }
+.cf-select { position: relative; }
+.cf-select::after { content: ""; position: absolute; right: 4px; bottom: 22px; width: 8px; height: 8px; border-right: 1px solid var(--muted); border-bottom: 1px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
+.cform select { padding-right: 28px; cursor: pointer; }
+.cform select option { color: #111; }
+.cf-foot { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-top: 6px; }
+.cf-note { font-size: 13px; color: var(--muted); max-width: 34em; line-height: 1.5; margin: 0; }
+.cf-note a, .cf-status a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.cf-send { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); background: var(--paper); border: 0; padding: 18px 30px; cursor: pointer; transition: background .25s, opacity .25s; }
+.cf-send:hover { background: var(--pink); }
+.cf-send:disabled { opacity: .6; cursor: wait; }
+.cf-arrow { transition: transform .25s; }
+.cf-send:hover .cf-arrow { transform: translateX(4px); }
+.cf-status { margin: 0; min-height: 1.5em; font-size: 15px; line-height: 1.5; }
+.cf-status.is-ok { color: var(--fg); padding-left: 16px; border-left: 2px solid var(--pink); }
+.cf-status.is-err { color: var(--pink); }
+.cf-or { margin: 9vh 0 0; font-size: 13px; color: var(--muted); }
+.cf-or + .contact-mail { margin-top: 10px; }
+.contact-mail { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .cf-row { grid-template-columns: 1fr; gap: 30px; }
+  .cform input, .cform select, .cform textarea { font-size: 19px; }
+  .cf-send { width: 100%; }
 }

@@ -61,6 +61,39 @@
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
   var mail = $("#mailLink");
   if (mail) { mail.href = mailto("Anfrage über die Website"); if (SITE.email) mail.textContent = SITE.email; }
+  /* ---------- Kontaktformular (Netlify Forms) ---------- */
+  var cform = $("#cform");
+  if (cform) {
+    var thema = $("#cfThema"), cfStatus = $("#cfStatus"), cfBtn = $(".cf-send", cform), cfLabel = $(".cf-label", cform);
+    if (thema) {
+      var last = thema.lastElementChild;
+      WORKS.forEach(function (w, i) {
+        if (untitled(w)) return;
+        var o = document.createElement("option"); o.textContent = w.title; o.value = "Werk: " + w.title; thema.insertBefore(o, last);
+      });
+    }
+    window.__cfPick = function (w) {
+      if (!thema || !w || untitled(w)) return;
+      for (var k = 0; k < thema.options.length; k++) if (thema.options[k].value === "Werk: " + w.title) thema.selectedIndex = k;
+    };
+    cform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (cform.firma && cform.firma.value) return;
+      var bad = null;
+      ["name", "email", "nachricht"].forEach(function (n) {
+        var f = cform[n], v = (f.value || "").trim(), err = !v || (n === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        f.closest(".cf-field").classList.toggle("cf-err", err); if (err && !bad) bad = f;
+      });
+      if (bad) { cfStatus.textContent = "Bitte Name, eine gültige E-Mail-Adresse und Ihre Nachricht ausfüllen."; cfStatus.className = "cf-status is-err"; bad.focus(); return; }
+      cfBtn.disabled = true; cfLabel.textContent = "Wird gesendet …"; cfStatus.textContent = ""; cfStatus.className = "cf-status";
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(cform)).toString() })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); })
+        .then(function () { cform.classList.add("is-sent"); cfStatus.textContent = "Danke! Ihre Nachricht ist angekommen. Piotr Trochowski meldet sich so bald wie möglich."; cfStatus.className = "cf-status is-ok"; cform.reset(); })
+        .catch(function () { cfStatus.innerHTML = 'Das hat leider nicht geklappt. Bitte schreiben Sie direkt an <a href="' + mailto("Anfrage über die Website") + '">' + SITE.email + "</a>."; cfStatus.className = "cf-status is-err"; })
+        .then(function () { cfBtn.disabled = false; cfLabel.textContent = "Nachricht senden"; });
+    });
+    $$(".cf-field input, .cf-field textarea", cform).forEach(function (f) { f.addEventListener("input", function () { f.closest(".cf-field").classList.remove("cf-err"); }); });
+  }
   var insta = $("#instaLink"); if (insta && SITE.instagram) { insta.href = SITE.instagram; insta.hidden = false; }
   $$("#walkCount").forEach(function (el) { el.textContent = WORKS.length; });
   var wm = $("#worksMeta"); if (wm) wm.textContent = WORKS.length + " Arbeiten";
