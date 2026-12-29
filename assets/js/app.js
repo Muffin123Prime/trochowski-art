@@ -86,18 +86,17 @@
     var r = hwSvg.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
     if (!W || !H || Math.abs(W - hwW) < 2) return;
     hwW = W;
-    var bw = W < 640 ? 6 : 9, cr = H / 2 - bw * 1.4;
+    var bw = W < 640 ? 6 : 9, cr = H / 2 - bw * 1.4, side = W < 640 ? 20 : bw * 3;
     hwSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    window.brush(hwSvg, { w: bw, shapes: [
-      { type: "line", x1: bw * 2, y1: H / 2, x2: W - bw * 2, y2: H / 2, bow: bw * 0.5, delay: 0, dur: 1.5 },
-      { type: "circle", cx: W / 2, cy: H / 2, r: cr, delay: 0.95, dur: 1.35 },
-      { type: "dot", cx: W / 2, cy: H / 2, r: bw * 0.85, delay: 2.2 }
+    window.brush(hwSvg, { w: bw, toolSize: W < 640 ? 6.5 : 8.5, opacity: 0.78, done: hwSvg.__brushDone, shapes: [
+      { type: "line", x1: side, y1: H / 2, x2: W - side, y2: H / 2, bow: bw * 0.5, dur: W < 640 ? 1.25 : 1.6 },
+      { type: "circle", cx: W / 2, cy: H / 2, r: cr, dur: 1.4 },
+      { type: "dot", cx: W / 2, cy: H / 2, r: bw * 0.85 }
     ] });
   }
   var ctSvg = $("#contactBrush");
-  if (ctSvg && window.brush) window.brush(ctSvg, { w: 2.2, rough: 0.8, shapes: [
-    { type: "circle", cx: 200, cy: 200, r: 194, over: 0.08, delay: 0.1, dur: 2.2 },
-    { type: "dot", cx: 200, cy: 200, r: 2.4, delay: 2.2 }
+  if (ctSvg && window.brush) window.brush(ctSvg, { w: 2.2, rough: 0.8, tool: false, opacity: 0.4, shapes: [
+    { type: "circle", cx: 200, cy: 200, r: 194, over: 0.08, dur: 2.4 }
   ] });
 
   /* ---------- 01 Ausstellung: Wand ---------- */
@@ -121,27 +120,30 @@
     });
     track.addEventListener("click", function (e) { var c = e.target.closest(".canvas"); if (c) open(+c.dataset.idx, c); });
   }
-  var walkTop = 0, walkLen = 1, walkShift = 0, walkNow = $("#walkNow"), walkBar = $("#walkBar"), walkLast = "";
+  var walkStops = null, walkSticky = walk && $(".walk-sticky", walk), walkTop = 0, walkLen = 1, walkShift = 0, walkNow = $("#walkNow"), walkBar = $("#walkBar"), walkLast = "";
   function layoutWalk() {
     if (!walk || walk.hidden) return;
-    var vw = window.innerWidth, vh = window.innerHeight, small = vw < 640;
+    var vw = window.innerWidth, vh = walkSticky ? walkSticky.offsetHeight : window.innerHeight, small = vw < 640;
     var maxH = 0, maxW = 0;
     shown.forEach(function (o) { maxH = Math.max(maxH, o.s[1]); maxW = Math.max(maxW, o.s[0]); });
     // Pixel pro Zentimeter: alle Bilder im selben Maßstab
-    var k = Math.min(vh * (small ? 0.5 : 0.56) / maxH, vw * (small ? 0.6 : 0.34) / maxW);
+    var k = Math.min(vh * (small ? 0.46 : 0.56) / maxH, vw * (small ? 0.72 : 0.34) / maxW);
     hangs.forEach(function (h) {
       var s = h.o.s, st = h.el.style;
       st.setProperty("--w", Math.round(s[0] * k) + "px");
       st.setProperty("--h", Math.round(s[1] * k) + "px");
-      st.setProperty("--axis", Math.round(vh * (small ? 0.45 : 0.47)) + "px");
-      st.setProperty("--labw", (small ? 128 : 170) + "px");
-      st.setProperty("--gap", (small ? 16 : 9) + "vw");
+      st.setProperty("--axis", Math.round(vh * (small ? 0.42 : 0.47)) + "px");
+      st.setProperty("--labw", (small ? Math.round(s[0] * k) : 170) + "px");
+      st.setProperty("--gap", (small ? 0 : 9) + "vw");
     });
     var trackW = track.scrollWidth;
     hangs.forEach(function (h) { h.cx = h.el.offsetLeft + h.el.offsetWidth * 0.4; });
     walkShift = Math.max(0, trackW - vw);
-    walk.style.height = (walkShift + vh) + "px";
-    walkLen = Math.max(1, walkShift);
+    walk.style.height = Math.round(walkShift * (small ? 1.15 : 1) + vh) + "px";
+    walkLen = Math.max(1, walkShift * (small ? 1.15 : 1));
+    hangs.forEach(function (h) { h.cx = h.el.offsetLeft + h.el.offsetWidth * (small ? 0.5 : 0.4); });
+    // Handy: jedes Bild bleibt kurz in der Mitte stehen und gleitet dann zum nächsten
+    walkStops = small ? [0].concat(hangs.map(function (h) { return clamp(h.el.offsetLeft + h.el.offsetWidth / 2 - vw / 2, 0, walkShift); }), [walkShift]) : null;
   }
   var walkLit = -1, walkX = null;
   function renderWalk(scrollY) {
@@ -153,7 +155,12 @@
     // Licht an der Wand erst einschalten, wenn die Wand im Bild ist
     var lit = smooth(-0.85, -0.1, (scrollY - walkTop) / window.innerHeight);
     if (Math.abs(lit - walkLit) > 0.002) { walkLit = lit; walk.style.setProperty("--lit", lit.toFixed(3)); }
-    var x = (-p * walkShift).toFixed(1);
+    var px = p * walkShift;
+    if (walkStops) {
+      var seg = p * (walkStops.length - 1), i = Math.min(walkStops.length - 2, Math.floor(seg)), e = smooth(0.32, 0.82, seg - i);
+      px = walkStops[i] + (walkStops[i + 1] - walkStops[i]) * e;
+    }
+    var x = (-px).toFixed(1);
     if (x !== walkX) {
       walkX = x;
       track.style.transform = "translate3d(" + x + "px,0,0)";
@@ -161,12 +168,12 @@
     }
     walk.classList.toggle("past-start", p > 0.04);
     // Welches Bild ist gerade vorn?
-    var cx = window.innerWidth * 0.5 + p * walkShift, best = null, bd = 1e9;
+    var cx = window.innerWidth * 0.5 + px, best = null, bd = 1e9;
     hangs.forEach(function (h, n) {
       var d = Math.abs(h.cx - cx);
       if (d < bd) { bd = d; best = n; }
     });
-    var txt = (best !== null && bd < window.innerWidth * 0.4) ? (pad(best + 1) + " / " + pad(hangs.length) + "   " + hangs[best].o.w.title) : "A New Playground";
+    var txt = (best !== null && bd < window.innerWidth * (walkStops ? 0.75 : 0.4)) ? (pad(best + 1) + " / " + pad(hangs.length) + "   " + hangs[best].o.w.title) : "A New Playground";
     if (txt !== walkLast) { walkLast = txt; walkNow.textContent = txt; }
   }
 
@@ -531,7 +538,13 @@
     }
   })();
   var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  var lastW = window.innerWidth, lastH = window.innerHeight;
+  window.addEventListener("resize", function () {
+    var W = window.innerWidth, H = window.innerHeight;
+    if (W === lastW && Math.abs(H - lastH) < 160 && matchMedia("(pointer: coarse)").matches) return;
+    lastW = W; lastH = H;
+    clearTimeout(rt); rt = setTimeout(measure, 120);
+  });
   window.addEventListener("load", measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
@@ -931,7 +944,7 @@
   var started = Date.now(), done = false;
   function finish() {
     if (done) return; done = true;
-    var wait = Math.max(0, (reduced ? 300 : 2100) - (Date.now() - started));
+    var wait = Math.max(0, (reduced ? 300 : Math.max(1750, (window.__loaderPaint || 0) + 120)) - (Date.now() - started));
     setTimeout(function () {
       root.classList.add("loaded");
       window.dispatchEvent(new Event("tro:loaded"));

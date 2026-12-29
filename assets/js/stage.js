@@ -201,8 +201,7 @@
       var halfH = NAME_D * TAN, halfW = halfH * aspect;
       var vw = window.innerWidth;
       var m = Math.min(Math.max(20, vw * 0.04), 64) / vw * 2;   // Seitenrand wie im Layout
-      var frac = isTall ? 0.92 : Math.min(0.6, 1.0 / aspect + 0.04);
-      var width = frac * 2 * halfW;
+      var width = isTall ? 2 * halfW * (1 - m) / (1 - 2 * name.padX) : Math.min(0.6, 1.0 / aspect + 0.04) * 2 * halfW;
       var height = width / name.aspect;
       var left = -halfW + m * halfW - name.padX * width;
       var bottom = (isTall ? -0.5 : -0.64) * halfH;

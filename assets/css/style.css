@@ -208,16 +208,8 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
 .halfway svg { position: absolute; overflow: visible; }
 .halfway-brush { inset: 0; width: 100%; height: 100%; color: rgba(236, 231, 223, .62); }
 .contact-circle { color: rgba(236, 231, 223, .34); }
-/* Pinselstrich (assets/js/brush.js): die Maske gibt den Strich nach und nach frei */
-.br-reveal { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01; opacity: 0; }
-.paint .br-reveal, .halfway.in .br-reveal, .contact.in .br-reveal { animation: brush-draw var(--t, 1.4s) cubic-bezier(.62, .02, .3, 1) var(--d, 0s) forwards; }
-.br-dot { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); }
-.paint .br-dot, .halfway.in .br-dot, .contact.in .br-dot { animation: brush-dot .45s var(--out) var(--d, 0s) forwards; }
-@keyframes brush-draw { 0% { stroke-dashoffset: 1.01; opacity: 0; } 3% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes brush-dot { to { opacity: .85; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .br-reveal { stroke-dashoffset: 0; opacity: 1; animation: none !important; }
-  .br-dot { opacity: .85; transform: none; animation: none !important; }
+/* Pinselstrich: Ablauf und Pinsel in assets/js/brush.js */
+.brush image { image-rendering: auto; }
 }
 
 /* ---------- 01 Ausstellung: die Wand ---------- */
@@ -698,21 +690,23 @@ body.legal-page { background: var(--ink); color: var(--paper); }
 
 /* ---------- Mobil ---------- */
 @media (max-width: 900px) {
-  .nav { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 0 0; }
-  .wordmark { padding: 0 var(--m); font-size: 19px; }
+  .nav { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px 0 0; }
+  .nav::after {
+    /* weicher Verlauf hinter der Leiste, damit sie über den Bildern lesbar bleibt */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 150%; z-index: -2; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(15, 14, 18, .78), rgba(15, 14, 18, .45) 55%, rgba(15, 14, 18, 0));
+    transition: opacity .4s;
+  }
+  .nav.solid::after, .nav.light::after { opacity: 0; }
+  .wordmark { padding: 0 var(--m); font-size: 18px; letter-spacing: .04em; }
   .nav-links {
-    gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    padding: 0 var(--m) 12px; font-size: 13px; scroll-padding: 0 var(--m);
+    gap: 22px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 4px var(--m) 13px; font-size: 13.5px; font-weight: 500; letter-spacing: .01em; scroll-padding: 0 var(--m);
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent);
   }
   .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a {
-    flex: 0 0 auto; padding: 7px 12px 6px; border: 1px solid currentColor; border-color: rgba(236, 231, 223, .3);
-    background: none; white-space: nowrap; transition: background-color .3s, color .3s, border-color .3s;
-  }
-  .nav.light .nav-links a { border-color: rgba(15, 14, 18, .3); }
-  .nav:not(.solid) .nav-links a:not(.active) { background: rgba(15, 14, 18, .42); }
-  .nav-links a.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-  .nav.light .nav-links a.active { background: var(--ink); color: var(--pink); border-color: var(--ink); }
+  .nav-links a { flex: 0 0 auto; white-space: nowrap; opacity: .62; padding-bottom: 5px; transition: opacity .3s, background-size .45s var(--ease); }
+  .nav-links a.active { opacity: 1; }
   .works-head { grid-template-columns: 1fr; gap: 26px; }
   .about-text { grid-column: 1 / -1; }
   .about-text .lead { font-size: clamp(24px, 6.6vw, 32px); }
@@ -742,15 +736,31 @@ body.legal-page { background: var(--ink); color: var(--paper); }
   body { font-size: 16px; }
   .hero-foot { grid-template-columns: 1fr auto; bottom: 18px; }
   .hero-show { display: none; }
-  .statement { padding-top: 18vh; }
+  .statement { padding-top: 16vh; }
+  .works { padding: 9vh 0 6vh; }
+  .about { padding: 11vh 0 12vh; }
+  .buy { padding: 11vh 0 8vh; }
+  .contact { padding: 10vh 0 12vh; }
   .statement-text { font-size: clamp(28px, 8.4vw, 44px); line-height: 1.1; text-indent: 1.2em; }
-  .halfway { margin-top: 14vh; }
-  .walk-intro { width: 88vw; padding: 13vh 10vw 12vh var(--m); }
-  .walk-end { width: 84vw; padding: 13vh var(--m) 12vh 14vw; }
+  .halfway { margin-top: 12vh; height: 46vw; }
+  .walk-intro { width: 100vw; padding: 14vh var(--m) 12vh; }
+  .walk-title { font-size: clamp(64px, 19vw, 96px); }
+  /* ein Bild pro Bildschirm, Schild darunter */
+  .hang { width: 100vw; margin-left: 0; }
+  .hang::before { left: calc(50vw - 60vh); }
+  .canvas { left: calc(50vw - var(--w) / 2); }
+  .canvas:hover { transform: none; }
+  .wall-label {
+    left: calc(50vw - var(--w) / 2); top: calc(var(--axis) + var(--h) / 2 + 22px); transform: none; width: var(--w);
+    display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 0 0 0 12px;
+  }
+  .wall-label b { grid-column: 1 / -1; font-size: 19px; margin-bottom: 4px; }
+  .wall-label .pr { grid-column: 2; grid-row: 2 / span 2; align-self: end; margin: 0; }
+  .walk-end { width: 100vw; padding: 14vh var(--m) 12vh; }
+  .walk-all .display { font-size: clamp(110px, 40vw, 180px); }
   .walk-ui { grid-template-columns: auto 1fr; bottom: 16px; }
   .walk-hint { display: none; }
-  .wall-label { padding: 9px 10px 8px; font-size: 11.5px; }
-  .wall-label b { font-size: 15px; }
+  .wall-label { font-size: 12px; }
   .strip { --sh: 50svh; gap: 6px; padding-top: 14vh; padding-bottom: 7vh; }
   .works-head { margin-bottom: 0; }
   .bignum span { font-size: 62vw; }
