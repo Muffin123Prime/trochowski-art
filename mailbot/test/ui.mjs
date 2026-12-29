@@ -6,7 +6,7 @@ const { chromium, devices } = require("/opt/node22/lib/node_modules/playwright")
 const W = (await import("../build/worker-test.mjs")).default;
 const kv = new Map();
 const KV = { get: async (k, t) => { const v = kv.get(k); return v == null ? null : t === "json" ? JSON.parse(v) : v; }, put: async (k, v) => kv.set(k, v), delete: async (k) => kv.delete(k) };
-const AI = { run: async (m, input) => { const u = input.messages[1].content;
+const AI = { run: async (m, input) => { const u = input.messages[1].content; if (/Qualitätskontrolle/.test(input.messages[0].content)) return { choices: [{ message: { content: '{"ok":true}' } }] };
   const r = /Gedankentanz/.test(u) ? { aktion: "antworten", peter_noetig: true, sprache: "de", grund: "Kaufinteresse", antwort: "Guten Tag Frau Schneider,\n\nvielen Dank für Ihr Interesse an „Gedankentanz“. Der Preis beträgt 6.400 €. Ein Versand ist nach Absprache möglich; Herr Trochowski meldet sich persönlich bei Ihnen." } : { aktion: "ignorieren", grund: "privat" };
   return { choices: [{ message: { content: JSON.stringify(r) } }] }; } };
 const env = { KV, AI, ENC_KEY: Buffer.from(webcrypto.getRandomValues(new Uint8Array(32))).toString("base64") };

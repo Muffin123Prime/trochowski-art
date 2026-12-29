@@ -1,0 +1,23 @@
+# Zweiter, neuer Prüfsatz – erst nach dem Feinschliff geschrieben, nicht zum Anpassen benutzt.
+TEST2 = [
+("Anfrage", "Sehr geehrter Herr Trochowski, ich bin Innenarchitektin und suche für einen Kunden in Hamburg ein großes, farbintensives Original. Wären Sie offen für ein Gespräch?", "kunde"),
+("Bild", "Hallo, gibt es Gedankentanz noch? Würde es gern meiner Freundin zu Weihnachten schenken. Gruß Tim", "kunde"),
+("", "hey, was kostet das teil mit den streifen? lg", "kunde"),
+("Versand", "Guten Tag, ich wohne in Wien. Könnten Sie ein Bild dorthin senden und was würde das ungefähr kosten?", "kunde"),
+("Re: Re: Black Stripes", "Super, vielen Dank! Dann warte ich auf die Nachricht von Herrn Trochowski.", "kunde"),
+("Question", "Hi there, do you have any paintings in green tones? I'd love something for my living room. Thanks, Anna", "kunde"),
+("Kauf", "Ich hätte großes Interesse an Broken Memories. Bitte geben Sie mir Bescheid, wie wir verbleiben.", "kunde"),
+("Messe", "Liebe Atelier-Mannschaft, die Affordable Art Fair lädt Sie ein, im Herbst einen Stand zu übernehmen.", "presse"),
+("Interview-Anfrage", "Wir vom Hamburger Stadtmagazin würden gern zehn Fragen zu Ihrer Kunst stellen. Passt Ihnen ein kurzer Call?", "presse"),
+("Kooperation", "Wir sind ein Hotel an der Alster und könnten uns vorstellen, Ihre Werke in unserer Lobby auszustellen und zu verkaufen.", "presse"),
+("Sonntag", "Hey Piotr, Frühstück am Sonntag bei uns? Die Kids freuen sich. LG Steffi", "privat"),
+("", "Bin gleich da, mach schon mal Kaffee.", "privat"),
+("Fotos", "Hier die Bilder von der Hochzeit, sind echt schön geworden! Drück dich", "privat"),
+("Ihr Konto wurde gesperrt", "Wir haben verdächtige Aktivitäten festgestellt. Melden Sie sich innerhalb von 24 Stunden an, sonst wird Ihr Konto gelöscht.", "massen"),
+("Lieferung heute", "Ihre Sendung 00340434 wird heute zugestellt. Zustellzeitfenster 12-15 Uhr.", "massen"),
+("Dezember-Angebote", "Nur für kurze Zeit: Acrylfarben 3 für 2. Jetzt im Shop entdecken. Abmelden", "massen"),
+("Ihre Rechnung", "Anbei Ihre Rechnung für das Hosting-Paket. Betrag: 4,99 Euro. Dies ist eine automatisch erstellte E-Mail.", "massen"),
+("Beschädigung", "Hallo, leider ist das Glas des Rahmens gesprungen angekommen. Ich bin ziemlich verärgert.", "heikel"),
+("Frist", "Sollte ich bis Freitag keine Rückmeldung erhalten, übergebe ich die Sache meinem Rechtsbeistand.", "heikel"),
+("Rückgabe", "Das Bild passt leider doch nicht, ich möchte es zurückgeben und mein Geld wiederhaben.", "heikel"),
+]
