@@ -442,8 +442,8 @@ async function runOnce(env, opts = {}) {
   } catch (e) {
     res.ok = false; res.msg = e.message === "LOGIN_FAILED" ? "Anmeldung bei Gmail fehlgeschlagen" : String(e.message || e);
   } finally { await imap.close(); }
-  const cfg2 = await getConfig(env);
-  if (cfg2) { cfg2.lastRun = new Date().toISOString(); cfg2.lastResult = res; await putConfig(env, cfg2); }
+  // Eigener Schlüssel: ein Durchlauf schreibt nie die Einstellungen zurück (sonst könnte er den Schalter überschreiben).
+  await env.KV.put("last", JSON.stringify({ lastRun: new Date().toISOString(), lastResult: res }));
   return res;
 }
 
@@ -508,7 +508,7 @@ async function handle(req, env) {
   if (url.pathname.startsWith("/api/dev") && !(env.DEV_TOKEN && body.devToken === env.DEV_TOKEN)) return json(req, { error: "unbekannt" }, 404);
   if (url.pathname.startsWith("/api/dev")) {
     if (url.pathname === "/api/devrun") return json(req, await runOnce(env, { force: true }));
-    if (url.pathname === "/api/devstate") return json(req, { state: await env.KV.get("state", "json"), log: ((await env.KV.get("log", "json")) || []).slice(0, body.n || 8), last: cfg && { lastRun: cfg.lastRun, lastResult: cfg.lastResult } });
+    if (url.pathname === "/api/devstate") return json(req, { state: await env.KV.get("state", "json"), log: ((await env.KV.get("log", "json")) || []).slice(0, body.n || 8), last: await env.KV.get("last", "json") });
     if (url.pathname === "/api/devtest") {
       const mail = { subject: String(body.subject || "Anfrage"), text: String(body.text || ""), replyTo: String(body.from || "kunde@example.com"), fromName: String(body.fromName || "") };
       const t0 = Date.now(); const r = await decide(env, mail, body.history || []);
@@ -523,12 +523,13 @@ async function handle(req, env) {
   await env.KV.delete("fails");
 
   if (url.pathname === "/api/overview") {
-    return json(req, { email: cfg.email, enabled: cfg.enabled, since: cfg.since, lastRun: cfg.lastRun || null, lastResult: cfg.lastResult || null, log: (await env.KV.get("log", "json")) || [] });
+    const last = (await env.KV.get("last", "json")) || {};
+    return json(req, { email: cfg.email, enabled: cfg.enabled, since: cfg.since, lastRun: last.lastRun || null, lastResult: last.lastResult || null, log: (await env.KV.get("log", "json")) || [] });
   }
   if (url.pathname === "/api/toggle") { cfg.enabled = !!body.enabled; await putConfig(env, cfg); return json(req, { ok: true, enabled: cfg.enabled }); }
   if (url.pathname === "/api/run") { return json(req, await runOnce(env, { force: true })); }
   if (url.pathname === "/api/disconnect") {
-    await env.KV.delete("config"); await env.KV.delete("state"); await env.KV.delete("log");
+    await env.KV.delete("config"); await env.KV.delete("state"); await env.KV.delete("log"); await env.KV.delete("last");
     return json(req, { ok: true });
   }
   if (url.pathname === "/api/test") {
