@@ -850,3 +850,6 @@ body.legal-page { background: var(--ink); color: var(--paper); }
   .cform input, .cform select, .cform textarea { font-size: 19px; }
   .cf-send { width: 100%; }
 }
+
+/* Platz fuer das Netlify-Schild unten rechts */
+.footer { padding-bottom: max(96px, env(safe-area-inset-bottom)); }
