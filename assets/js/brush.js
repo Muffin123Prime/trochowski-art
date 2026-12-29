@@ -181,6 +181,20 @@
     if (last) { var lf = last; steps.push({ d: 0.5 * sp, run: function (t) { var e = easeMove(t); pose(lf[0], lf[1], e * 1.6, 0, 1 - e); } }); }
     var total = steps.reduce(function (a, s) { return a + s.d; }, 0);
 
+    var imgs = svg.querySelectorAll("image");
+    // jedes Strichbild einmal in ein Pixelbild umrechnen und danach nur noch das zeigen
+    parts.forEach(function (pt, i) {
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var r = Math.min(2, window.devicePixelRatio || 1), sc = Math.min(r * (svg.getBoundingClientRect().width || VW) / VW, 4096 / VW, 4096 / VH);
+          var cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(VW * sc)); cv.height = Math.max(1, Math.round(VH * sc));
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+          cv.toBlob(function (b) { if (b && imgs[i]) imgs[i].setAttribute("href", URL.createObjectURL(b)); });
+        } catch (e) {}
+      };
+      im.src = pt.href;
+    });
     function finish() {
       parts.forEach(function (pt) { if (pt.kind === "dot") setDot(pt, 1); else setStroke(pt, 1); });
       if (toolEl) toolEl.setAttribute("opacity", "0");

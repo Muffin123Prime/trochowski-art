@@ -214,7 +214,7 @@
   function resize() {
     var w = window.innerWidth, h = window.innerHeight;
     // auf Touch-Geräten etwas weniger Pixel: spart Akku und hält die Bewegung flüssig
-    var dpr = Math.min(window.devicePixelRatio || 1, w < 700 || !finePointer ? 1.5 : 1.75);
+    var dpr = Math.min(window.devicePixelRatio || 1, !finePointer ? 1.25 : w < 700 ? 1.5 : 1.75);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();

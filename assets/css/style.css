@@ -78,8 +78,9 @@ p { margin: 0; }
 .runhead span + span { color: var(--muted); }
 
 .grain {
-  position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: .055;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Körnung als fertiges Bild statt live berechnet */
+  position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: .05;
+  background: url("../img/grain.png") 0 0 / 160px 160px repeat; transform: translateZ(0);
 }
 
 main, .footer { position: relative; z-index: 2; overflow-x: clip; }
@@ -219,7 +220,7 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
   isolation: isolate; background-color: var(--wall);
 }
 .walk-sticky::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--lit, 1);
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--lit, 1); will-change: opacity;
   /* Decke und Boden etwas dunkler, die Bildzone leicht aufgehellt */
   background: linear-gradient(to bottom, rgba(0, 0, 0, .32) 0%, rgba(255, 244, 228, .025) 38%, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, .38) 100%);
 }
@@ -320,7 +321,7 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
 .piece {
   position: relative; flex: 0 0 auto; margin: 0; scroll-snap-align: center;
   width: min(calc(var(--sh) * var(--r)), 74vw);
-  perspective: 1100px; transform-origin: 50% 42%; will-change: transform;
+  perspective: 1100px; transform-origin: 50% 42%;
   user-select: none; -webkit-user-select: none;
 }
 .piece-in {
@@ -343,6 +344,7 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
 .piece .frame img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 /* abdunkeln am Rand, Glanz am mittleren Bild */
 .piece .shade { position: absolute; inset: 0; background: #0b0a0d; opacity: 0; pointer-events: none; }
+.piece.near { will-change: transform; }
 .piece.near .shade { will-change: opacity; }
 .piece .frame::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s ease;
@@ -404,7 +406,7 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
 .closeup-stage { position: absolute; inset: 0; display: grid; place-items: center; }
 .closeup-art {
   position: relative; display: block; height: 80vh; height: 80svh; aspect-ratio: var(--ar, 3 / 4);
-  background: #2a2026; transform-origin: var(--fo, 50% 50%); transform: scale(var(--z, 1)); cursor: zoom-in;
+  background: #2a2026; transform-origin: var(--fo, 50% 50%); transform: scale(var(--z, 1)); cursor: zoom-in; will-change: transform;
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9);
 }
 .closeup-art img { position: absolute; }
@@ -415,7 +417,7 @@ html.no-webgl .hero-fallback { display: block; position: absolute; inset: 0; ove
   display: flex; flex-direction: column; padding: 90px var(--m) 34px;
 }
 .closeup-text::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--sc, 0);
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--sc, 0); will-change: opacity;
   background:
     linear-gradient(to bottom, rgba(9, 8, 10, .7), rgba(9, 8, 10, 0) 28%),
     linear-gradient(to top, rgba(9, 8, 10, .85), rgba(9, 8, 10, .45) 26%, rgba(9, 8, 10, 0) 50%);
@@ -784,6 +786,15 @@ body.legal-page { background: var(--ink); color: var(--paper); }
   .lb-label { padding: 28px 20px 34px; box-shadow: none; overflow: visible; }
   .lb-close { position: fixed; top: 14px; right: 16px; background: rgba(25, 23, 28, .9); padding: 8px 12px; }
   .lb-nav { padding-top: 28px; }
+}
+
+/* ---------- Touch-Geräte: teure Effekte weglassen, damit das Scrollen flüssig bleibt ---------- */
+@media (hover: none), (pointer: coarse) {
+  .grain { display: none; }
+  .nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(15, 14, 18, .96); }
+  .nav.light::before { background: rgba(242, 169, 194, .97); }
+  .hang::before { will-change: opacity; }
+  .canvas { transition: none; }
 }
 
 /* ---------- Weniger Bewegung ---------- */

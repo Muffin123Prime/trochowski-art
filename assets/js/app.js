@@ -372,7 +372,7 @@
   });
 
   /* ---------- 03 Aus der Nähe ---------- */
-  var close = $("#naehe"), closeArt = $("#closeArt"), cuZoom = $("#cuZoom"), closeText = close && $(".closeup-text", close);
+  var cuDetailOp = "", cuDetail = $("#closeArt .cu-detail"), close = $("#naehe"), closeArt = $("#closeArt"), cuZoom = $("#cuZoom"), closeText = close && $(".closeup-text", close);
   var closeTop = 0, closeLen = 1, closeLoaded = false, zoomLast = "", closeZ = 3;
   var focus = ((closeArt && closeArt.dataset.focus) || "50 50").split(/\s+/).map(function (v) { return clamp(parseFloat(v) / 100, 0.05, 0.95); });
   if (closeArt) closeArt.style.setProperty("--fo", (focus[0] * 100) + "% " + (focus[1] * 100) + "%");
@@ -405,8 +405,9 @@
     var Z = closeZ;
     var e = smooth(0.1, 0.82, p);
     var z = 1 + (Z - 1) * e;
-    closeArt.style.setProperty("--z", z.toFixed(4));
-    closeArt.style.setProperty("--d", smooth(1.45, 2.1, z).toFixed(3));
+    closeArt.style.transform = "scale(" + z.toFixed(4) + ")";
+    var dOp = smooth(1.45, 2.1, z).toFixed(3);
+    if (cuDetail && dOp !== cuDetailOp) { cuDetailOp = dOp; cuDetail.style.opacity = dOp; }
     closeText.style.setProperty("--t1", (1 - smooth(0.04, 0.26, p)).toFixed(3));
     closeText.style.setProperty("--t2", smooth(0.66, 0.8, p).toFixed(3));
     closeText.style.setProperty("--sc", smooth(0.2, 0.45, p).toFixed(3));
@@ -507,7 +508,7 @@
     }
   }
   var stTop = 0, stBottom = 0, wordTops = [], wordOn = [];
-  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------- Sanftes Scrollen mit dem Mausrad (nur am Computer) ----------
      Die Schritte des Mausrads werden weich ausgeglichen, dadurch gleiten alle
